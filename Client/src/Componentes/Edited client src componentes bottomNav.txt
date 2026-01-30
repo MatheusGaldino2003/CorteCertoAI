@@ -1,0 +1,29 @@
+const navItems = [
+    { href: "/", icon: Home, label: "Feed" },
+    { href: "/analyze", icon: ScanFace, label: "Analyze" },
+    { href: "/dashboard", icon: User, label: "You" },
+    { href: "/barber", icon: Scissors, label: "Barber" },
+    { href: "/analyze", icon: ScanFace, label: "Analisar" },
+    { href: "/dashboard", icon: User, label: "Você" },
+    { href: "/barber", icon: Scissors, label: "Barbeiro" },
+  ];
+  return (
+-4
++7
+          const isActive = location === item.href;
+          return (
+            <Link key={item.href} href={item.href}>
+              <div className={cn(
+                "flex flex-col items-center justify-center space-y-1 w-16 h-full cursor-pointer transition-colors duration-200",
+                isActive ? "text-[#00FF00]" : "text-zinc-500 hover:text-zinc-300"
+              )}>
+              <div 
+                className={cn(
+                  "flex flex-col items-center justify-center space-y-1 w-16 h-full cursor-pointer transition-colors duration-200",
+                  isActive ? "text-[#00FF00]" : "text-zinc-500 hover:text-zinc-300"
+                )}
+                data-testid={`nav-${item.href.replace("/", "") || "home"}`}
+              >
+                <item.icon className={cn("w-6 h-6", isActive && "stroke-[2.5px]")} />
+                <span className="text-[10px] font-medium tracking-wide">{item.label}</span>
+              </div>

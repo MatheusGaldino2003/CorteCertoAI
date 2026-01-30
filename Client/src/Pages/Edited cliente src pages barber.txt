@@ -1,0 +1,89 @@
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+// Helper to mock file upload and get a URL
+const mockUpload = async (file: File): Promise<string> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+-6
++5
+  }
+  const steps = [
+    { id: 'frontPhoto', label: 'Front View', desc: 'Face forward clearly' },
+    { id: 'leftProfilePhoto', label: 'Left Profile', desc: 'Turn 90° left' },
+    { id: 'rightProfilePhoto', label: 'Right Profile', desc: 'Turn 90° right' },
+    { id: 'backPhoto', label: 'Back View', desc: 'Back of head' },
+    { id: 'frontPhoto', label: 'Vista Frontal', desc: 'Olhe para frente' },
+    { id: 'leftProfilePhoto', label: 'Perfil Esquerdo', desc: 'Vire 90° para a esquerda' },
+    { id: 'rightProfilePhoto', label: 'Perfil Direito', desc: 'Vire 90° para a direita' },
+    { id: 'backPhoto', label: 'Vista Traseira', desc: 'Parte de trás da cabeça' },
+  ] as const;
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, fieldName: keyof typeof steps[number]['id']) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setUploading(true);
+      // Simulate upload
+      const url = await mockUpload(file);
+      form.setValue(fieldName as any, url); // In real app, this would be S3 URL
+      form.setValue(fieldName as any, url);
+      setUploading(false);
+      if (activeStep < 3) setActiveStep(s => s + 1);
+    }
+-2
++2
+          <div className="w-20 h-20 rounded-full bg-[#00FF00]/10 flex items-center justify-center mx-auto mb-6">
+            <Loader2 className="w-10 h-10 text-[#00FF00] animate-spin" />
+          </div>
+          <h2 className="text-2xl font-display font-bold text-white mb-2">Under Review</h2>
+          <p className="text-zinc-400">Your verification request has been submitted. We'll notify you once approved.</p>
+          <h2 className="text-2xl font-display font-bold text-white mb-2">Em Análise</h2>
+          <p className="text-zinc-400">Sua solicitação foi enviada. Notificaremos você quando for aprovada.</p>
+        </div>
+      </div>
+    );
+-3
++2
+  return (
+    <div className="min-h-screen bg-[#121212] px-6 pt-12 pb-24">
+      <div className="mb-8">
+        <h1 className="text-3xl font-display font-bold text-white uppercase mb-2">Barber Verify</h1>
+        <p className="text-zinc-400">Upload 4 photos to verify your identity as a professional barber.</p>
+        <h1 className="text-3xl font-display font-bold text-white uppercase mb-2">Verificar Barbeiro</h1>
+        <p className="text-zinc-400">Envie 4 fotos para verificar sua identidade como barbeiro profissional.</p>
+      </div>
+      {/* Progress Bar */}
+      <div className="flex gap-2 mb-8">
+        {steps.map((_, idx) => (
+          <div 
+-2
++3
+                    onChange={(e) => handleFileChange(e, step.id as any)}
+                    className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
+                    disabled={uploading}
+                    data-testid={`input-upload-${step.id}`}
+                  />
+                  {value ? (
+                    <div className="h-40 w-full rounded-xl overflow-hidden bg-black">
+                      <img src={value} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={value} alt="Prévia" className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="h-32 w-full rounded-xl border-2 border-dashed border-zinc-700 flex flex-col items-center justify-center text-zinc-500 gap-2 hover:bg-zinc-800 transition-colors">
+                      {uploading ? <Loader2 className="animate-spin" /> : <Upload />}
+                      <span className="text-xs font-bold uppercase">Tap to Upload</span>
+                      <span className="text-xs font-bold uppercase">Toque para Enviar</span>
+                    </div>
+                  )}
+                </div>
+-1
++2
+        <button
+          type="submit"
+          disabled={!form.formState.isValid || submitMutation.isPending}
+          data-testid="button-submit-verification"
+          className="w-full py-4 bg-[#00FF00] rounded-xl font-bold text-black uppercase tracking-wider hover:bg-[#00FF00]/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-8 shadow-lg shadow-[#00FF00]/20"
+        >
+          {submitMutation.isPending ? "Submitting..." : "Submit Verification"}
+          {submitMutation.isPending ? "Enviando..." : "Enviar Verificação"}
+        </button>
+      </form>
+    </div>

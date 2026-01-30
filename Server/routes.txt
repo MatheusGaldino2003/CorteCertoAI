@@ -1,0 +1,69 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { api } from "@shared/schema";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // === PARTE 1: LÓGICA DO FEED (Vinda do Edited server routes) ===
+  app.get(api.posts.list.path, async (_req, res) => {
+    const posts = await storage.getPosts();
+    
+    // Se não houver posts, criamos os posts iniciais (Rei do Corte e Mestre do Estilo)
+    if (posts.length === 0) {
+      await storage.createPost({
+        authorName: "Rei do Corte",
+        authorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=King",
+        videoUrl: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000",
+        description: "Degradê perfeito pro final de semana! #barbeiro #degrade #cortenovo",
+        isVerifiedBarber: true,
+        likes: 120,
+        commentsCount: 15
+      });
+
+      await storage.createPost({
+        authorName: "Mestre do Estilo",
+        authorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Style",
+        videoUrl: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1000",
+        description: "Textura é tudo! O que acharam desse visual? #cortetexturizado #cabelo",
+        isVerifiedBarber: true,
+        likes: 85,
+        commentsCount: 8
+      });
+    }
+    res.json(posts);
+  });
+
+  // === PARTE 2: LÓGICA DE ANÁLISE (Vinda do Edited server routes2) ===
+  app.post(api.analysis.analyze.path, async (req, res) => {
+    // Simulamos um tempo de processamento da IA
+    setTimeout(() => {
+      res.json({
+        faceShape: "Oval",
+        suggestions: [
+          {
+            name: "Corte Texturizado",
+            description: "Um corte curto versátil com camadas texturizadas no topo. Ótimo para rostos ovais.",
+            imageUrl: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=300",
+            matchScore: 95
+          },
+          {
+            name: "Quiff Moderno",
+            description: "Volume no topo penteado para trás ou para o lado. Equilibra as proporções.",
+            imageUrl: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=300",
+            matchScore: 88
+          },
+          {
+            name: "Degradê com Risca",
+            description: "Clássico e limpo. Degradê marcante nas laterais com risca definida.",
+            imageUrl: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=300",
+            matchScore: 82
+          }
+        ]
+      });
+    }, 1500); // Aguarda 1,5 segundos para simular a análise
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}

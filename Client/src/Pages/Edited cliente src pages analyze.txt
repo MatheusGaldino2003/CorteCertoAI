@@ -1,0 +1,74 @@
+try {
+      await analyzeMutation.mutateAsync(imgSrc);
+      toast({ title: "Analysis Complete", description: "Redirecting to your results..." });
+      // In a real app, you'd pass the analysis ID or data. 
+      // For MVP, we'll assume the backend saved the suggestions to the user's dashboard.
+      toast({ title: "Análise Concluída", description: "Redirecionando para seus resultados..." });
+      setLocation("/dashboard"); 
+    } catch (error) {
+      toast({ 
+        title: "Analysis Failed", 
+        description: "Could not process image. Please try again.",
+        title: "Erro na Análise", 
+        description: "Não foi possível processar a imagem. Tente novamente.",
+        variant: "destructive"
+      });
+    }
+-1
++1
+    <div className="min-h-screen bg-black flex flex-col">
+      <div className="relative flex-1 w-full overflow-hidden flex items-center justify-center">
+        {imgSrc ? (
+          <img src={imgSrc} alt="captured" className="w-full h-full object-cover transform scale-x-[-1]" />
+          <img src={imgSrc} alt="capturada" className="w-full h-full object-cover transform scale-x-[-1]" />
+        ) : (
+          <>
+            <Webcam
+-1
++2
+      <div className="bg-[#121212] p-8 pb-32 border-t border-white/5 rounded-t-3xl -mt-6 relative z-30">
+        <h2 className="text-center text-white font-display text-2xl mb-6 uppercase tracking-wider">
+          {imgSrc ? "Ready to Analyze?" : "Align Your Face"}
+          {imgSrc ? "Pronto para Analisar?" : "Alinhe Seu Rosto"}
+        </h2>
+        <div className="flex justify-center gap-4">
+          {!imgSrc ? (
+            <button
+              onClick={capture}
+              data-testid="button-capture"
+              className="h-20 w-20 rounded-full border-4 border-white flex items-center justify-center bg-white/10 hover:bg-white/20 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+            >
+              <div className="h-14 w-14 rounded-full bg-white" />
+-3
++5
+            <>
+              <button
+                onClick={handleRetake}
+                data-testid="button-retake"
+                className="flex-1 py-4 bg-zinc-800 rounded-xl font-bold text-white flex items-center justify-center gap-2 hover:bg-zinc-700"
+              >
+                <RefreshCw size={20} />
+                Retake
+                Refazer
+              </button>
+              
+              <button
+                onClick={handleAnalyze}
+                disabled={analyzeMutation.isPending}
+                data-testid="button-analyze"
+                className="flex-[2] py-4 bg-[#00FF00] rounded-xl font-bold text-black flex items-center justify-center gap-2 hover:bg-[#00FF00]/90 transition-all shadow-[0_0_20px_rgba(0,255,0,0.3)] disabled:opacity-50"
+              >
+                {analyzeMutation.isPending ? (
+                  <>
+                    <Loader2 className="animate-spin" size={20} />
+                    Scanning...
+                    Analisando...
+                  </>
+                ) : (
+                  <>
+                    <Camera size={20} />
+                    Analyze Cut
+                    Analisar Corte
+                  </>
+                )}
+              </button>

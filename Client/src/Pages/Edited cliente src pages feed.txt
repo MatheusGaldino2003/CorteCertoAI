@@ -1,0 +1,50 @@
+key={post.id} 
+          className="h-full w-full snap-start relative flex items-center justify-center bg-zinc-900 border-b border-zinc-800"
+        >
+          {/* Media Content (Mock Video/Image) */}
+          {/* man getting haircut */}
+          <img 
+            src={post.videoUrl} 
+            alt="Haircut Video"
+            alt="Corte de Cabelo"
+            className="absolute inset-0 w-full h-full object-cover opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90" />
+          {/* Right Sidebar Actions */}
+          <div className="absolute right-4 bottom-32 flex flex-col items-center gap-6 z-20">
+            <button className="flex flex-col items-center gap-1 group">
+              <div className="w-12 h-12 rounded-full border border-white p-0.5 overflow-hidden">
+                 <img src={post.authorAvatar || "https://github.com/shadcn.png"} alt="Author" className="w-full h-full rounded-full object-cover" />
+                 <img src={post.authorAvatar || "https://github.com/shadcn.png"} alt="Autor" className="w-full h-full rounded-full object-cover" />
+              </div>
+            </button>
+            <button 
+              onClick={() => handleLike(post.id)}
+              className="flex flex-col items-center gap-1 group"
+              data-testid={`button-like-${post.id}`}
+            >
+              <div className={cn(
+                "p-3 rounded-full bg-black/40 backdrop-blur-md transition-all",
+-2
++1
+              <div className="p-3 rounded-full bg-black/40 backdrop-blur-md text-white">
+                <Share2 size={28} />
+              </div>
+              <span className="text-white text-xs font-bold drop-shadow-md">Share</span>
+              <span className="text-white text-xs font-bold drop-shadow-md">Enviar</span>
+            </button>
+          </div>
+          {/* Bottom Info */}
+          <div className="absolute bottom-24 left-4 z-20 max-w-[75%]">
+            <div className="flex items-center gap-2 mb-2">
+              <h3 className="text-white font-bold text-lg drop-shadow-md">@{post.authorName}</h3>
+-1
++1
+              )}
+            </div>
+            <p className="text-white/90 text-sm leading-relaxed drop-shadow-md">
+              {post.description} <span className="text-[#00FF00] font-bold">#barber #style</span>
+              {post.description} <span className="text-[#00FF00] font-bold">#barbeiro #estilo</span>
+            </p>
+          </div>
+        </div>

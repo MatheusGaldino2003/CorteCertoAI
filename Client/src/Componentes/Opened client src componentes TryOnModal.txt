@@ -1,0 +1,61 @@
+ isOpen: boolean;
+  onClose: () => void;
+  haircutUrl: string | null;
+  userImage?: string | null; // Optional user image if available, else placeholder
+  userImage?: string | null;
+}
+export function TryOnModal({ isOpen, onClose, haircutUrl, userImage }: TryOnModalProps) {
+  const [scale, setScale] = useState(1);
+  
+  // Placeholder user image if none provided (e.g., from camera capture)
+  // user face placeholder
+  const displayImage = userImage || "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&h=500&fit=crop";
+  if (!haircutUrl) return null;
+-1
++1
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md w-full p-0 bg-black border-zinc-800 h-[80vh] overflow-hidden flex flex-col">
+        <div className="absolute top-4 right-4 z-50">
+          <button onClick={onClose} className="p-2 bg-black/50 rounded-full text-white backdrop-blur-md">
+          <button onClick={onClose} data-testid="button-close-tryon" className="p-2 bg-black/50 rounded-full text-white backdrop-blur-md">
+            <X size={20} />
+          </button>
+        </div>
+-1
++1
+        <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
+          <img 
+            src={displayImage} 
+            alt="User Face" 
+            alt="Rosto do Usuário" 
+            className="w-full h-full object-cover opacity-80"
+          />
+          
+-1
++1
+            <div className="absolute top-0 left-0 cursor-move" style={{ transform: `scale(${scale})` }}>
+              <img 
+                src={haircutUrl} 
+                alt="Haircut Overlay" 
+                alt="Sobreposição do Corte" 
+                className="w-64 h-auto drop-shadow-2xl mix-blend-normal"
+                draggable={false}
+              />
+-1
++1
+        </div>
+        <div className="p-4 bg-zinc-900 border-t border-zinc-800">
+          <p className="text-center text-xs text-zinc-500 mb-2">Drag to adjust position • Pinch to scale</p>
+          <p className="text-center text-xs text-zinc-500 mb-2">Arraste para ajustar a posição</p>
+          <input 
+            type="range" 
+            min="0.5" 
+-0
++1
+            value={scale}
+            onChange={(e) => setScale(parseFloat(e.target.value))}
+            className="w-full accent-[#00FF00]"
+            data-testid="slider-scale"
+          />
+        </div>
+      </DialogContent>

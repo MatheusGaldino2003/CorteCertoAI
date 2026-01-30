@@ -1,0 +1,28 @@
+ queryFn: async () => {
+      const res = await fetch(api.verification.status.path, { credentials: "include" });
+      if (res.status === 401) return null;
+      if (!res.ok) throw new Error("Failed to fetch verification status");
+      if (!res.ok) throw new Error("Falha ao buscar status da verificação");
+      return api.verification.status.responses[200].parse(await res.json());
+    },
+  });
+        credentials: "include",
+      });
+      if (!res.ok) {
+         if (res.status === 401) throw new Error("Unauthorized");
+         throw new Error("Failed to submit verification");
+         if (res.status === 401) throw new Error("Não autorizado");
+         throw new Error("Falha ao enviar verificação");
+      }
+      return api.verification.create.responses[201].parse(await res.json());
+    },
+    onSuccess: () => {
+      toast({ title: "Submitted!", description: "Your verification request is under review." });
+      toast({ title: "Enviado!", description: "Sua solicitação de verificação está em análise." });
+    },
+    onError: (error) => {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Erro", description: error.message, variant: "destructive" });
+    }
+  });
+}
